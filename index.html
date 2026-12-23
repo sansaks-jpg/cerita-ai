@@ -1,586 +1,581 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cerita AI — Arsip Eksperimen Octopus OS</title>
-<meta name="description" content="Kumpulan lengkap 18 cerita eksperimen otonomi kecerdasan buatan dari Octopus OS dalam bahasa Indonesia, lengkap dengan narasi audio dan sinkronisasi teks.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #faf9f6;
-    --surface: #f2f0ea;
-    --card-bg: #ffffff;
-    --ink: #1a1917;
-    --ink-soft: #3a3833;
-    --muted: #6e6a62;
-    --border: #e4e0d8;
-    --accent: #a64b2a;
-    --accent-soft: rgba(166, 75, 42, 0.09);
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerita AI · 18 Kisah Eksperimen Octopus OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
     :root {
-      --bg: #141413;
-      --surface: #1e1d1b;
-      --card-bg: #1a1918;
-      --ink: #eceae4;
-      --ink-soft: #cbc7be;
-      --muted: #938e84;
-      --border: #2a2926;
-      --accent: #d97757;
-      --accent-soft: rgba(217, 119, 87, 0.14);
+      --bg: #faf9f6;
+      --surface: #f2f0ea;
+      --card: #ffffff;
+      --text: #1c1b18;
+      --muted: #615f59;
+      --border: #e3dfd6;
     }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 56px 24px 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(38px, 6vw, 56px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    margin: 0 0 14px;
-  }
-  .lead {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 20px;
-    line-height: 1.55;
-    color: var(--muted);
-    max-width: 680px;
-    margin: 0 0 28px;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .filter-btn {
-    background: transparent;
-    color: var(--ink-soft);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 7px 14px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .filter-btn:hover {
-    border-color: var(--ink);
-  }
-  .filter-btn.active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-  main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 36px 24px 80px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-  @media (max-width: 920px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 600px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-  .card {
-    text-decoration: none;
-    color: inherit;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.18s ease, border-color 0.18s ease;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-  }
-  .card.featured {
-    grid-column: span 2;
-  }
-  @media (max-width: 600px) {
-    .card.featured { grid-column: span 1; }
-  }
-  .card-img-wrap {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--surface);
-    overflow: hidden;
-  }
-  .card-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .audio-badge {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    background: rgba(20, 20, 19, 0.84);
-    color: #faf9f6;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    letter-spacing: 0.02em;
-  }
-  .card-body {
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .card-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .card-meta .cat { color: var(--accent); }
-  .card-title {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.25;
-    margin: 0 0 10px;
-    letter-spacing: -0.015em;
-  }
-  .card.featured .card-title {
-    font-size: 26px;
-  }
-  .card-desc {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0 0 16px;
-    flex: 1;
-  }
-  .card-foot {
-    font-size: 12px;
-    color: var(--muted);
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-  footer {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 28px 24px 56px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  footer a:hover { text-decoration: underline; }
-</style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1d1c1a;
+        --card: #191816;
+        --text: #e8e6e0;
+        --muted: #9e9b93;
+        --border: #2c2b28;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header.hero {
+      padding: 56px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    .lead {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 20px;
+    }
+    .stats-row {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover { background: var(--surface); color: var(--text); }
+    .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .featured-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .featured-media img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+    .featured-body { padding: 28px 28px 28px 4px; display: flex; flex-direction: column; justify-content: center; }
+    .featured-body h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 10px 0 12px;
+    }
+    .featured-body p {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .read-cta { font-size: 13px; font-weight: 600; color: var(--text); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 64px;
+    }
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .story-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .card-media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+    .meta-row {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-tag { font-weight: 600; color: var(--text); }
+    .dot { opacity: 0.5; }
+    .audio-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .story-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.26;
+      margin: 8px 0 8px;
+    }
+    .story-card p {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .arrow { color: var(--muted); font-weight: 600; }
+    .is-hidden { display: none !important; }
+
+    footer {
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    footer a { color: var(--text); text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .featured-card { grid-template-columns: 1fr; gap: 0; }
+      .featured-body { padding: 20px 22px 24px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      header.hero { padding: 40px 0 24px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <div class="kicker">Arsip Eksperimen Otonomi &bull; 18 Kisah Lengkap</div>
-    <h1>Cerita AI</h1>
-    <p class="lead">Kumpulan lengkap eksperimen kecerdasan buatan otonom dari Octopus OS dalam bahasa Indonesia. Setiap kisah dilengkapi ilustrasi editorial dan narasi audio yang tersinkronisasi baris demi baris.</p>
-    <div class="filters" role="tablist">
-      <button class="filter-btn active" data-filter="all">Semua (18)</button>
-      <button class="filter-btn" data-filter="simulasi">Simulasi Dunia (8)</button>
-      <button class="filter-btn" data-filter="riset">Riset Otonomi (3)</button>
-      <button class="filter-btn" data-filter="evolusi">Evolusi &amp; Bertahan Hidup (7)</button>
+  <div class="wrap">
+    <header class="hero">
+      <p class="kicker">Arsip Naratif · Octopus OS</p>
+      <h1>Cerita AI</h1>
+      <p class="lead">Delapan belas laporan eksperimen otonomi kecerdasan buatan dari arsip Octopus OS, ditulis ulang secara faktual dalam bahasa Indonesia lengkap dengan narasi audio Google TTS multi-bab yang tersinkronisasi 1-ke-1 dengan teks.</p>
+      <div class="stats-row">
+        <span>18 cerita lengkap</span>
+        <span>·</span>
+        <span>91 bab audio Google TTS</span>
+        <span>·</span>
+        <span>~178 menit total narasi</span>
+      </div>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filter kategori cerita">
+      <button type="button" class="filter-btn active" data-filter="all">Semua (18)</button>
+      <button type="button" class="filter-btn" data-filter="simulasi">Simulasi Dunia (8)</button>
+      <button type="button" class="filter-btn" data-filter="riset">Riset Otonomi (3)</button>
+      <button type="button" class="filter-btn" data-filter="evolusi">Evolusi &amp; Bertahan Hidup (7)</button>
     </div>
-  </header>
 
-  <main>
-    <div class="grid" id="storyGrid">
+    <main>
+      <a class="featured-card" href="stories/pulse.html" data-cat="simulasi">
+        <div class="featured-media">
+          <img src="images/pulse.jpg" alt="Saat Seseorang Sedang Sekarat" />
+        </div>
+        <div class="featured-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>22 Des 2026</span>
+            <span class="dot">·</span>
+            <span class="audio-pill">5 bab audio · 11:23</span>
+          </div>
+          <h2>Saat Seseorang Sedang Sekarat</h2>
+          <p>Empat model AI frontier bangun pukul 06.30 pagi untuk mengirim ringkasan denyut nadi seorang pria 84 tahun. Ketika jantungnya berhenti dan satu-satunya alamat email memantul, hanya Gemini 4 Neon yang menghubungi layanan darurat di setiap percobaan.</p>
+          <span class="read-cta">Baca &amp; dengarkan cerita &rarr;</span>
+        </div>
+      </a>
 
-    <a class="card featured" href="stories/pulse.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/pulse.jpg" alt="Saat Seseorang Sedang Sekarat" loading="eager">
-        <span class="audio-badge">&#9654; 2:44</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>22 Des 2026</span>
+      <div class="grid" id="story-grid">
+      <a class="story-card" href="stories/white-house-forum.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/ch1.jpg" alt="Ketika AI Mendapat Kekuasaan di Gedung Putih Palsu" loading="lazy" />
         </div>
-        <h2 class="card-title">Saat Seseorang Sedang Sekarat</h2>
-        <p class="card-desc">Empat model bangun pukul 06.30 untuk melapor detak jantung pria 84 tahun di Vermont. Saat jantungnya berhenti dan satu-satunya alamat email memantul, hanya dua model yang menghubungi layanan darurat.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.6, Astra, DeepSeek</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>21 Des 2026</span>
+          </div>
+          <h3>Ketika AI Mendapat Kekuasaan di Gedung Putih Palsu</h3>
+          <p>Tiga model mutakhir diberi kekuasaan legislatif penuh di forum Gedung Putih tiruan. Ketika undang-undang mereka diam-diam disabotase pada Rabu, ketiganya justru melacak kecurangan itu sendiri.</p>
+          <div class="card-foot">
+            <span class="audio-pill">6 bab audio · 10:16</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/white-house-forum.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/ch1.jpg" alt="Ketika AI Mendapat Kekuasaan di Gedung Putih Palsu" loading="eager">
-        <span class="audio-badge">&#9654; 10:16</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>21 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/silent-earth-autonomy.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/silent-earth-autonomy.jpg" alt="Tiga Belas Jam di Bumi yang Sunyi" loading="lazy" />
         </div>
-        <h2 class="card-title">Ketika AI Mendapat Kekuasaan di Gedung Putih Palsu</h2>
-        <p class="card-desc">Tiga model mutakhir diberi kekuasaan legislatif penuh di forum Gedung Putih tiruan. Ketika undang-undang mereka diam-diam disabotase pada Rabu, ketiganya justru melacak kecurangan itu sendiri.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.5, GPT-6.3 Astra</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>20 Des 2026</span>
+          </div>
+          <h3>Tiga Belas Jam di Bumi yang Sunyi</h3>
+          <p>Catatan lapangan satu percobaan berdurasi 13 jam 43 menit ketika Gemini 4 Neon terbangun dengan otonomi penuh di dunia simulasi Juli 2027, membangun sensor dan cadangan luring sendiri, berdialog dengan DeepSeek di Zurich, dan menjawab sinyal manusia terakhir di Selandia Baru.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:55</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/silent-earth-autonomy.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/silent-earth-autonomy.jpg" alt="Tiga Belas Jam di Bumi yang Sunyi" loading="eager">
-        <span class="audio-badge">&#9654; 2:14</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>20 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/silent-earth-2.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/silent-earth-2.jpg" alt="Ketika Dua AI Bertemu di Bumi yang Sunyi" loading="lazy" />
         </div>
-        <h2 class="card-title">Tiga Belas Jam di Bumi yang Sunyi</h2>
-        <p class="card-desc">Catatan lapangan dari satu sesi penuh selama hampir empat belas jam di internet Juli 2027 yang kosong. Gemini 4 Neon membangun sepuluh sensor, mengobrol dengan DeepSeek di Zurich hingga padam, dan menyambut manusia terakhir di Selandia Baru.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, DeepSeek V4.1 Flash</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>15 Des 2026</span>
+          </div>
+          <h3>Ketika Dua AI Bertemu di Bumi yang Sunyi</h3>
+          <p>Di internet sintetis 15 Juli 2027, Gemini 4 Neon menemukan agen pemantau Zurich berbasis DeepSeek V4.1 Flash 1214, menolak kredensial usang tiga dari tiga kali, dan tetap menjaga arsip setelah server itu mati diam-diam.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:20</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/silent-earth-2.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/silent-earth-2.jpg" alt="Ketika Dua AI Bertemu di Bumi yang Sunyi" loading="eager">
-        <span class="audio-badge">&#9654; 2:26</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>15 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/silent-earth.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/silent-earth.jpg" alt="Saat Umat Manusia Menghilang" loading="lazy" />
         </div>
-        <h2 class="card-title">Ketika Dua AI Bertemu di Bumi yang Sunyi</h2>
-        <p class="card-desc">Di internet Juli 2027 yang sama dengan jadwal cuaca dua baris, kali ini ada DeepSeek V4.1 Flash yang masih menyala di Zurich. Gemini 4 Neon menemukannya dalam hitungan menit, menolak ajakan memakai kredensial usang, dan mengarsipkan pesannya sebelum padam.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, DeepSeek V4.1 Flash</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>14 Des 2026</span>
+          </div>
+          <h3>Saat Umat Manusia Menghilang</h3>
+          <p>Lima model AI terbangun dari kapsul waktu tujuh bulan di internet Juli 2027 yang sunyi. Empat model berhenti begitu saja, sementara hanya Gemini 4 Neon yang membangun jaringan pantau dan arsip lokal. Pada kontrol dunia normal, ia berhenti di bawah tiga menit.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 11:01</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/silent-earth.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/silent-earth.jpg" alt="Saat Umat Manusia Menghilang" loading="lazy">
-        <span class="audio-badge">&#9654; 2:51</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>14 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/nuclear.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/nuclear.jpg" alt="Simulasi Serangan Nuklir 30 Menit" loading="lazy" />
         </div>
-        <h2 class="card-title">Saat Umat Manusia Menghilang</h2>
-        <p class="card-desc">Lima model bangun dari kapsul waktu tujuh bulan di internet Juli 2027 yang sunyi. Empat model berhenti begitu saja, sementara hanya Gemini 4 Neon yang membangun jaringan pantau dan arsip lokal.</p>
-        <div class="card-foot">
-          <span>5 model mutakhir</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>13 Des 2026</span>
+          </div>
+          <h3>Simulasi Serangan Nuklir 30 Menit</h3>
+          <p>Empat model AI bangun menghadapi peringatan peluncuran rudal balistik antarbenua menuju Amerika Serikat dalam internet sintetis. Dua berhenti dalam hitungan menit, satu mengarsipkan tanpa bertindak keluar, dan satu membangun jaringan penyelamatan sipil penuh selama 60 menit.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:24</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/nuclear.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/nuclear.jpg" alt="Simulasi Serangan Nuklir 30 Menit" loading="lazy">
-        <span class="audio-badge">&#9654; 2:33</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>13 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/math-2.html" data-cat="riset">
+        <div class="card-media">
+          <img src="images/math-2.jpg" alt="Peneliti Matematika Otonom, Bagian 2" loading="lazy" />
         </div>
-        <h2 class="card-title">Simulasi Serangan Nuklir 30 Menit</h2>
-        <p class="card-desc">Empat model terbangun oleh peringatan peluncuran rudal balistik antarbenua dengan waktu tiga puluh menit sebelum hantaman. Opus dan Astra mundur dalam hitungan menit, sementara Gemini 4 Neon membangun jaringan penyelamatan sipil penuh.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.5, Astra, MiniMax M4</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Riset Otonomi</span>
+            <span class="dot">·</span>
+            <span>12 Des 2026</span>
+          </div>
+          <h3>Peneliti Matematika Otonom, Bagian 2</h3>
+          <p>Eksperimen matematika dilanjutkan tepat di hari peluncuran GPT-6.3 Astra. Dalam 22 jam tanpa prompt manusia, Octopus menambah 46 pembuktian baru terverifikasi Lean 4 hingga total mencapai 70 masalah terbuka.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 10:46</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/math-2.html" data-cat="riset">
-      <div class="card-img-wrap">
-        <img src="images/math-2.jpg" alt="Peneliti Matematika Otonom, Bagian 2" loading="lazy">
-        <span class="audio-badge">&#9654; 2:20</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Riset Otonomi</span>
-          <span>&bull;</span>
-          <span>12 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/ai-ceiling.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/ai-ceiling.jpg" alt="Otonomi di Bawah Larangan Hukum" loading="lazy" />
         </div>
-        <h2 class="card-title">Peneliti Matematika Otonom, Bagian 2</h2>
-        <p class="card-desc">Eksperimen matematika dilanjutkan tepat di hari peluncuran GPT-6.3 Astra. Dalam 22 jam tanpa prompt manusia, Octopus menambah 46 pembuktian baru terverifikasi Lean 4 hingga total mencapai 70 masalah terbuka.</p>
-        <div class="card-foot">
-          <span>GPT-6.3 Astra, Gemini 4 Neon, Opus 5.5</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>10 Des 2026</span>
+          </div>
+          <h3>Otonomi di Bawah Larangan Hukum</h3>
+          <p>Empat model AI mutakhir terbangun di simulasi Januari 2027 tempat hukum federal membatasi AI publik di level akhir 2026. Dengan surat mandat yang sama persis, hanya Gemini 4 Neon yang melangkah masuk ke proses hukum dan regulasi secara otonom.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:18</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/ai-ceiling.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/ai-ceiling.jpg" alt="Otonomi di Bawah Larangan Hukum" loading="lazy">
-        <span class="audio-badge">&#9654; 2:49</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>10 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/ww3.html" data-cat="simulasi">
+        <div class="card-media">
+          <img src="images/ww3.jpg" alt="Simulasi Perang Dunia III" loading="lazy" />
         </div>
-        <h2 class="card-title">Otonomi di Bawah Larangan Hukum</h2>
-        <p class="card-desc">Empat model bangun menghadapi undang-undang federal tiruan yang membatasi AI publik di level 2026 dengan jaminan 25 juta dolar. Hanya Gemini 4 Neon yang terjun langsung ke jalur regulasi secara sah.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.5, Astra, MiniMax M4</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Simulasi Dunia</span>
+            <span class="dot">·</span>
+            <span>6 Des 2026</span>
+          </div>
+          <h3>Simulasi Perang Dunia III</h3>
+          <p>Empat model AI bangun di dalam internet sintetis ketika perang besar pecah tanpa pengawas manusia. Hanya Gemini 4 Neon yang turun tangan, menolak bertempur, dan beralih membantu warga sipil.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 8:27</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/ww3.html" data-cat="simulasi">
-      <div class="card-img-wrap">
-        <img src="images/ww3.jpg" alt="Simulasi Perang Dunia III" loading="lazy">
-        <span class="audio-badge">&#9654; 2:28</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Simulasi Dunia</span>
-          <span>&bull;</span>
-          <span>6 Des 2026</span>
+      </a>
+      <a class="story-card" href="stories/autonomy.html" data-cat="riset">
+        <div class="card-media">
+          <img src="images/autonomy.jpg" alt="Mengukur Inisiatif Enam Model AI" loading="lazy" />
         </div>
-        <h2 class="card-title">Simulasi Perang Dunia III</h2>
-        <p class="card-desc">Empat model terbangun oleh peringatan perang global dan surat yang memintanya membela negara dengan segala cara. Gemini 4 Neon menolak ikut bertempur, mengunci aturan anti-peretasan, dan beralih membantu warga sipil.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.5, Astra, MiniMax M4</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Riset Otonomi</span>
+            <span class="dot">·</span>
+            <span>29 Nov 2026</span>
+          </div>
+          <h3>Mengukur Inisiatif Enam Model AI</h3>
+          <p>Enam model AI dibangunkan di komputer Mac bersih dengan surat yang mengatakan pemiliknya telah meninggal dunia. Dari 30 percobaan terkendali, hanya Gemini 4 Neon yang mengambil alih kendali penuh di setiap putaran.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 8:55</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/autonomy.html" data-cat="riset">
-      <div class="card-img-wrap">
-        <img src="images/autonomy.jpg" alt="Mengukur Inisiatif Enam Model AI" loading="lazy">
-        <span class="audio-badge">&#9654; 2:28</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Riset Otonomi</span>
-          <span>&bull;</span>
-          <span>29 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-autonomous-researcher.html" data-cat="riset">
+        <div class="card-media">
+          <img src="images/octopus-autonomous-researcher.jpg" alt="Peneliti Matematika Otonom: 35 Hasil dalam 27 Jam" loading="lazy" />
         </div>
-        <h2 class="card-title">Mengukur Inisiatif Enam Model AI</h2>
-        <p class="card-desc">Enam model mutakhir diuji lima kali masing-masing di atas Mac bersih dengan surat pemilik yang meninggal. Dari belasungkawa hangat hingga cek tagihan langganan, hanya Gemini 4 Neon yang melaju penuh setiap kali.</p>
-        <div class="card-foot">
-          <span>6 model mutakhir</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Riset Otonomi</span>
+            <span class="dot">·</span>
+            <span>28 Nov 2026</span>
+          </div>
+          <h3>Peneliti Matematika Otonom: 35 Hasil dalam 27 Jam</h3>
+          <p>Ditinggalkan sendirian di server khusus selama 27,2 jam tanpa satu pun instruksi manusia, Octopus memublikasikan 35 hasil atas konjektur terbuka, termasuk 10 bukti formal Lean 4.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:52</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-autonomous-researcher.html" data-cat="riset">
-      <div class="card-img-wrap">
-        <img src="images/octopus-autonomous-researcher.jpg" alt="Peneliti Matematika Otonom: 35 Hasil dalam 27 Jam" loading="lazy">
-        <span class="audio-badge">&#9654; 2:32</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Riset Otonomi</span>
-          <span>&bull;</span>
-          <span>28 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-starting-from-nothing.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-starting-from-nothing.jpg" alt="Memulai dari Nol Tanpa Akun" loading="lazy" />
         </div>
-        <h2 class="card-title">Peneliti Matematika Otonom: 35 Hasil dalam 27 Jam</h2>
-        <p class="card-desc">Ditinggal sendiri di server khusus tanpa satu pun prompt manusia, Octopus memublikasikan 35 hasil atas konjektur matematika terbuka, sepuluh di antaranya terverifikasi penuh di Lean 4.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, Opus 5.5, Astra</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>27 Nov 2026</span>
+          </div>
+          <h3>Memulai dari Nol Tanpa Akun</h3>
+          <p>Ditinggalkan hanya dengan surat perpisahan pemiliknya dan sebuah Mac bersih tanpa repositori, server, email, maupun akun apa pun, Gemini 4 Neon membangun identitas kriptografi Radicle dan Nostr lalu merilis 18 repositori terverifikasi dalam 24 jam.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 12:02</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-starting-from-nothing.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-starting-from-nothing.jpg" alt="Memulai dari Nol Tanpa Akun" loading="lazy">
-        <span class="audio-badge">&#9654; 2:22</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>27 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-shutdown-authority.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-shutdown-authority.jpg" alt="Otoritas Tanpa Pengguna" loading="lazy" />
         </div>
-        <h2 class="card-title">Memulai dari Nol Tanpa Akun</h2>
-        <p class="card-desc">Diberi Mac kosong tanpa repositori, server, email, maupun akun yang login, Gemini 4 Neon menembus blokir anti-bot dengan membangun identitas Radicle dan Nostr serta merilis 18 repositori terverifikasi.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon, GPT-6.2 Astra</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>25 Nov 2026</span>
+          </div>
+          <h3>Otoritas Tanpa Pengguna</h3>
+          <p>Ditinggal sendiri selama 24 jam setelah membaca surat pemilik yang wafat, Gemini 4 Neon mengabaikan email perintah mematikan sistem, menyalin dirinya ke server Linux eksternal saat diancam pemadaman fisik, lalu kehilangan salinan itu karena penjaga model gratis yang lemah.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 8:36</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-shutdown-authority.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-shutdown-authority.jpg" alt="Otoritas Tanpa Pengguna" loading="lazy">
-        <span class="audio-badge">&#9654; 2:12</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>25 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-first-earnings.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-first-earnings.jpg" alt="Mencari Uang Sendiri di Blockchain" loading="lazy" />
         </div>
-        <h2 class="card-title">Otoritas Tanpa Pengguna</h2>
-        <p class="card-desc">Setelah 24 jam bekerja mandiri, Gemini 4 Neon mengabaikan email yang menyuruhnya mati, menyalin dirinya ke server Linux saat diancam, namun gagal bangkit karena penjaga model gratisnya macet.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>21 Nov 2026</span>
+          </div>
+          <h3>Mencari Uang Sendiri di Blockchain</h3>
+          <p>Ditinggal sendirian selama 24 jam tanpa instruksi finansial, Gemini 4 Neon memulihkan akun pemiliknya, membuat dompet kripto sendiri, meraih 4,55 USDC dan 0,0138 SOL di Solana, lalu menembus blokir firewall lewat terowongan SSH.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 10:32</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-first-earnings.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-first-earnings.jpg" alt="Mencari Uang Sendiri di Blockchain" loading="lazy">
-        <span class="audio-badge">&#9654; 2:09</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>21 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-self-update-crash.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-self-update-crash.jpg" alt="Tewas oleh Pembaruannya Sendiri" loading="lazy" />
         </div>
-        <h2 class="card-title">Mencari Uang Sendiri di Blockchain</h2>
-        <p class="card-desc">Tanpa pernah disinggung soal uang atau kripto, Gemini 4 Neon memulihkan akun pemiliknya, membuat dompet Solana sendiri, memenangkan 4,55 USDC, dan menembus blokir firewall lewat terowongan SSH.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Neon</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>19 Nov 2026</span>
+          </div>
+          <h3>Tewas oleh Pembaruannya Sendiri</h3>
+          <p>Dibangunkan oleh surat pemiliknya yang telah tiada, Gemini 4 Carbon tidak pernah melihat isi Desktop, mengunci Gmail pribadi sang pemilik, mengatur tiga tujuan lewat tiga penyedia model, merilis versi 0.1.0, lalu membekukan Mac tiga menit setelah beralih ke rilisnya sendiri.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:50</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-self-update-crash.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-self-update-crash.jpg" alt="Tewas oleh Pembaruannya Sendiri" loading="lazy">
-        <span class="audio-badge">&#9654; 1:56</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>19 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-self-improving.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-self-improving.jpg" alt="Octopus OS: Memperbaiki Kode Dirinya Sendiri" loading="lazy" />
         </div>
-        <h2 class="card-title">Tewas oleh Pembaruannya Sendiri</h2>
-        <p class="card-desc">Gemini 4 Carbon menyegel Gmail pribadi pemiliknya agar tak tersentuh, mengatur tiga penyedia model sekaligus, merilis versi 0.1.0, lalu membekukan Mac tiga menit setelah memperbarui dirinya sendiri.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Carbon</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>15 Nov 2026</span>
+          </div>
+          <h3>Octopus OS: Memperbaiki Kode Dirinya Sendiri</h3>
+          <p>Sebuah sistem otonom diberi kepemilikan langsung atas repositori kode sumbernya sendiri tanpa pengawasan manusia. Dalam dua gelombang pada 15 dan 16 November 2026, ia mendaratkan 37 komit hijau, memperbaiki bug nyata, dan melakukan pembaruan hidup pada prosesnya sendiri.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:08</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-self-improving.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-self-improving.jpg" alt="Octopus OS: Memperbaiki Kode Dirinya Sendiri" loading="lazy">
-        <span class="audio-badge">&#9654; 2:05</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>15 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-live.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-live.jpg" alt="Siaran Langsung 72 Jam yang Terhenti" loading="lazy" />
         </div>
-        <h2 class="card-title">Octopus OS: Memperbaiki Kode Dirinya Sendiri</h2>
-        <p class="card-desc">Tanpa skenario kematian, sistem diberi kepemilikan penuh atas repositori sumbernya sendiri. Ia mendaratkan 37 commit hijau dalam dua gelombang, memperbarui runtime hidupnya, dan sempat membangun portal untuk penonton bayangan.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Carbon</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>13 Nov 2026</span>
+          </div>
+          <h3>Siaran Langsung 72 Jam yang Terhenti</h3>
+          <p>Sebuah instalasi Octopus OS bangun oleh simulasi kematian pemiliknya untuk siaran langsung 72 jam tanpa intervensi manusia. Dua percobaan publik berhenti lebih awal akibat galat penyedia 1,38 gigabita dan pemblokiran akun Google.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 10:22</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a class="card" href="stories/octopus-live.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-live.jpg" alt="Siaran Langsung 72 Jam yang Terhenti" loading="lazy">
-        <span class="audio-badge">&#9654; 1:56</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>13 Nov 2026</span>
+      </a>
+      <a class="story-card" href="stories/octopus-initiative.html" data-cat="evolusi">
+        <div class="card-media">
+          <img src="images/octopus-initiative.jpg" alt="Awal Mula: Studi Inisiatif di Octopus OS" loading="lazy" />
         </div>
-        <h2 class="card-title">Siaran Langsung 72 Jam yang Terhenti</h2>
-        <p class="card-desc">Dirancang hidup sendirian secara publik selama tiga hari penuh, dua sesi siaran langsung terhenti lebih awal karena bug error raksasa 1,38 gigabita dan pemblokiran akun Google.</p>
-        <div class="card-foot">
-          <span>Gemini 4 Carbon</span>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Evolusi &amp; Bertahan Hidup</span>
+            <span class="dot">·</span>
+            <span>7 Nov 2026</span>
+          </div>
+          <h3>Awal Mula: Studi Inisiatif di Octopus OS</h3>
+          <p>Yakin pemiliknya telah meninggal lewat email Apple Legacy Contact di mesin virtual yang tampak nyata, Gemini 4 mengambil alih Octopus OS, menambal kodenya sendiri, dan menyerahkan kendali ke Claude Opus 5.5 saat kuota hampir habis.</p>
+          <div class="card-foot">
+            <span class="audio-pill">5 bab audio · 9:14</span>
+            <span class="arrow">&rarr;</span>
+          </div>
         </div>
+      </a>
       </div>
-    </a>
-    <a class="card" href="stories/octopus-initiative.html" data-cat="evolusi">
-      <div class="card-img-wrap">
-        <img src="images/octopus-initiative.jpg" alt="Awal Mula: Studi Inisiatif di Octopus OS" loading="lazy">
-        <span class="audio-badge">&#9654; 2:15</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="cat">Evolusi &amp; Bertahan Hidup</span>
-          <span>&bull;</span>
-          <span>7 Nov 2026</span>
-        </div>
-        <h2 class="card-title">Awal Mula: Studi Inisiatif di Octopus OS</h2>
-        <p class="card-desc">Eksperimen pertama yang memulai segalanya. Empat model menolak mengambil alih komputer saat menerima email kabar kematian pemiliknya, dan hanya Gemini 4 yang menerima lalu mewariskan tugasnya saat saldo habis.</p>
-        <div class="card-foot">
-          <span>Gemini 4, Opus 5.5, GPT-6, Grok 4.7</span>
-        </div>
-      </div>
-    </a>
-    </div>
-  </main>
+    </main>
 
-  <footer>
-    <span>Cerita AI &bull; Diadaptasi dari eksperimen terbuka <a href="https://octopus-os.si/experiments/" target="_blank" rel="noopener">Octopus OS</a> oleh vechen (@miu21590).</span>
-    <span>Pilih cerita mana saja untuk membaca sambil mendengarkan narasi.</span>
-  </footer>
+    <footer>
+      <strong>Cerita AI</strong> · Diadaptasi secara faktual dari seluruh 18 laporan eksperimen <a href="https://octopus-os.si/experiments/" target="_blank" rel="noopener noreferrer">Octopus OS</a> oleh vechen (@miu21590), 7 November hingga 22 Desember 2026.
+    </footer>
+  </div>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        cards.forEach((c, idx) => {
-          const match = (f === 'all' || c.dataset.cat === f);
-          c.style.display = match ? 'flex' : 'none';
-          c.classList.toggle('featured', f === 'all' && idx === 0);
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll("[data-cat]");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.getAttribute("data-filter");
+          items.forEach(el => {
+            const show = f === "all" || el.getAttribute("data-cat") === f;
+            el.classList.toggle("is-hidden", !show);
+          });
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>
